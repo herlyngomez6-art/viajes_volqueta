@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Viajes Volqueta - SENA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Control de Viajes Volqueta Instance 🚛</h1>
+    </header>
+
+    <main class="contenedor">
+        <div class="columnas">
+            <section class="tarjeta-form">
+                <h2>Registrar Viaje</h2>
+                <form id="form-viaje">
+                    <label for="material">Material:</label>
+                    <select id="material" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="Arena Pega">Arena Pega</option>
+                        <option value="Arena Piso">Arena Piso</option>
+                        <option value="Arena Pañete">Arena Pañete</option>
+                        <option value="Piedra">Piedra</option>
+                        <option value="Matrimonio">Matrimonio</option>
+                        <option value="Relleno">Relleno</option>
+                        <option value="Gravilla">Gravilla</option>
+                    </select>
+
+                    <label for="precio-bruto">Valor del Viaje ($):</label>
+                    <input type="number" id="precio-bruto" required min="0">
+
+                    <label for="pago-paleros">Pago Paleros ($):</label>
+                    <input type="number" id="pago-paleros" value="0" min="0">
+
+                    <label for="gasto-combustible">Combustible ($):</label>
+                    <input type="number" id="gasto-combustible" value="0" min="0">
+
+                    <button type="submit" class="btn-guardar">Guardar Viaje</button>
+                </form>
+            </section>
+
+            <section class="tarjeta-form">
+                <h2>Registrar Gasto (Arreglos/Mantenimiento)</h2>
+                <form id="form-gasto">
+                    <label for="concepto-gasto">Concepto del Arreglo:</label>
+                    <input type="text" id="concepto-gasto" placeholder="Ej: Cambio de llanta" required>
+
+                    <label for="valor-gasto">Costo del Arreglo ($):</label>
+                    <input type="number" id="valor-gasto" required min="0">
+
+                    <button type="submit" class="btn-gasto">Guardar Gasto</button>
+                </form>
+            </section>
+        </div>
+
+        <section class="dashboard">
+            <h2>Cuadro de Mando (Neto Real)</h2>
+            <div class="grid-resumen">
+                <div class="kpi">
+                    <h3>Hoy</h3>
+                    <p>Viajes: <span id="viajes-dia">0</span></p>
+                    <p>Ganancia Neta: <span id="ganancia-dia">$0</span></p>
+                </div>
+                <div class="kpi">
+                    <h3>Mes Actual</h3>
+                    <p>Viajes: <span id="viajes-mes">0</span></p>
+                    <p>Ganancia Neta: <span id="ganancia-mes">$0</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
